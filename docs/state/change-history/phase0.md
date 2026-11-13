@@ -134,6 +134,5 @@ mvn -pl services/gateway-service -am clean package -DskipTests
 ## 6. 未决事项
 
 - [ ] 延迟关单完整周期未验（10 分钟后消费者自动取消未支付订单；机制代码已确认存在且发送成功才返回）。
-- [ ] 项目 `AGENTS.md` 的 `## 开发环境` 4 行结论待用户确认后写入。
 - [ ] 前端 `console-vue` 未试跑（Node/npm 已就绪）。
 - [ ] Sentinel / hippo4j 等其余中间件未启用（当前链路不依赖）。

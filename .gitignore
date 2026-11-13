@@ -1,2 +1,30 @@
-temp_work
+# 构建产物
+target/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Node
+node_modules/
+dist/
+
+# 日志与系统文件
+*.log
+.DS_Store
+
+# 文档
+interview/
+
+# 本地环境配置（含密钥，禁止入库）
 .env
+.env.local
+
+# AI 工具临时产物（运行归档、日志、pid 等不入库）
+.agents/temp_work/
