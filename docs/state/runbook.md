@@ -27,7 +27,7 @@
 
 容器未挂数据卷：库数据可随时用 SQL 重导，属可重建状态。Docker Desktop 重启后应用连不上中间件，先 `docker ps` 确认容器是否已自启。
 
-Windows 迁移约束（四件套等）见 [`change-history/phase0.md`](change-history/phase0.md)；触发点：Phase 1 建骨架时生成四件套（`.gitattributes`/`.gitignore` 已就位，`mvnw`/自建 `docker-compose.yml` 待 Phase 1）。
+Windows 迁移约束（四件套等）见 [`change-history/phase0.md`](change-history/phase0.md)；四件套中 `.gitattributes`/`.gitignore` 已就位，`mvnw`/自建 `docker-compose.yml` 待项目骨架动工时补齐。
 
 ## 参考项目
 

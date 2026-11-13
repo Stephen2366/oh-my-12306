@@ -23,8 +23,7 @@
 
 > 只收「代码和 spec 里查不到、且当前仍生效」的路线/用户选择/边界；一旦写进代码/spec、完成或被推翻，立即删除或改写；不重复其他 state 文档的判断。
 
-- 先单体后微服务：Phase 1~4 纯 SpringBoot 单体，不引入 SpringCloud；ShardingSphere-JDBC / RocketMQ 等"非 SpringCloud 中间件"按 Phase 照常引入。Phase 5 压测；Phase 6 可选拆微服务。
-- 不自建底座：不复制参考项目 frameworks；Phase 3/4 需要组件时"读参考 → 自己仿写 → 对照"。
+- 不自建底座：不复制参考项目 frameworks；需要组件时"读参考 → 自己仿写 → 对照"。
 
 ## 防遗忘能力账本
 

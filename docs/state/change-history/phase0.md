@@ -26,7 +26,7 @@
 4. **手动注册 JDK 进 SDKMAN**：TUNA 包解压，`Contents/Home/` 内容拷入 `~/.sdkman/candidates/java/<标识>/`，`sdk default java <标识>` 即等价原生安装。
 5. **Homebrew 不可用**：Intel macOS 降为 Tier 3（2027-09 停止），装工具走 tarball/MacPorts/源码。
 
-### Windows 迁移 checklist（Phase 1 建骨架时落实）
+### Windows 迁移 checklist（项目骨架动工时落实）
 
 - 仓库四件套：`.gitattributes`（统一 LF）、`.gitignore`、Maven Wrapper（`mvnw`）、`docker-compose.yml`
 - 文件名不做"仅大小写"改名；不硬编码绝对路径；中间件全容器化；`.sh` 用 WSL/Git Bash
