@@ -1,4 +1,4 @@
-# 环境搭建笔记（P0，2026-11-11）
+# 环境搭建笔记（Phase 0，2026-11-11）
 
 记录装机过程中的决策与踩坑，供续接和未来（Windows 迁移/重装）复用。
 
@@ -20,7 +20,7 @@
 
 ## Windows 迁移 checklist（ clone 项目时生效）
 
-- 仓库四件套：`.gitattributes`（统一 LF）、`.gitignore`（target/node_modules/.idea）、Maven Wrapper（`mvnw`）、`docker-compose.yml` —— P1 建骨架时生成；
+- 仓库四件套：`.gitattributes`（统一 LF）、`.gitignore`（target/node_modules/.idea）、Maven Wrapper（`mvnw`）、`docker-compose.yml` —— Phase 1 建骨架时生成；
 - 文件名不做"仅大小写"改名；代码/配置不硬编码绝对路径；
 - 中间件全容器化，Windows 侧零手工安装；
 - `.sh` 辅助脚本在 Windows 用 WSL/Git Bash 跑。
