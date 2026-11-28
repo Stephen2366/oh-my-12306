@@ -27,4 +27,4 @@ interview/
 .env.local
 
 # AI 工具临时产物（运行归档、日志、pid 等不入库）
-.agents/temp_work/
+temp_work/

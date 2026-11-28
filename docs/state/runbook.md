@@ -8,7 +8,7 @@
 
 ### 工具链
 
-- JDK 17.0.21 (Temurin) + Maven 3.10.0，SDKMAN 管理（`~/.sdkman`，健康检查已关）
+- JDK 21.0.13.1 (Temurin，SDKMAN 标识 `21.0.13.1+2-tem`) + Maven 3.10.0，SDKMAN 管理（`~/.sdkman`，健康检查已关）
 - Maven central → 阿里云镜像（`~/.m2/settings.xml`，`mirrorOf=central`）
 - Docker CLI + Docker Desktop；Registry Mirror = `docker.m.daocloud.io`（标准镜像名直拉）
 - 代理 Clash `http://127.0.0.1:7897`：SDKMAN / GitHub 操作需开代理；大文件下载（JDK 等）优先清华 TUNA 镜像直连，走代理极慢易断
