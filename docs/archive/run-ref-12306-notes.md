@@ -1,7 +1,7 @@
 # 跑通参考项目 notes（run-ref-12306）
 
 ## 目标
-把 `/Users/stephen/Practice/reference/12306`（nageoffer index12306 单体版）在本机跑起来，冒烟"注册→查票→下单"。
+把 `/Users/stephen/Practice/reference/n-12306`（nageoffer index12306 单体版）在本机跑起来，冒烟"注册→查票→下单"。
 
 ## Checkpoint @ 启动 Maven 后台编译（2026-11-11 14:57）
 

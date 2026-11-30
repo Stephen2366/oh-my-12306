@@ -31,4 +31,4 @@ Windows 迁移约束（四件套等）见 [`change-history/phase0.md`](change-hi
 
 ## 参考项目
 
-`/Users/stephen/Practice/reference/12306` 的编译 / 启动 / 导库 / 排障速查等操作细节，见 [`change-history/phase0.md`](change-history/phase0.md) 第 2 节（运行基线与 10 条关键认知）。
+`/Users/stephen/Practice/reference/n-12306` 的编译 / 启动 / 导库 / 排障速查等操作细节，见 [`change-history/phase0.md`](change-history/phase0.md) 第 2 节（运行基线与 10 条关键认知）。

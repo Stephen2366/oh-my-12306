@@ -2,7 +2,7 @@
 
 > **定位**：Phase 0 阶段的经历总结，记录本次从零把参考项目试运行起来的重要信息（不记流水账）。新会话在用户要求回顾 Phase 0 / 试运行参考项目经历时，读取本文件即可获得必要上下文；当前最新状态与活跃坑以 `docs/state/AI_CONTEXT.md` 为准，完整过程细节（含排障流水）在 `docs/archive/env-setup-notes.md` 与 `docs/archive/run-ref-12306-notes.md`。
 
-参考项目：`/Users/stephen/Practice/reference/12306`（nageoffer index12306，单体版聚合服务 + 独立网关）。
+参考项目：`/Users/stephen/Practice/reference/n-12306`（nageoffer index12306，单体版聚合服务 + 独立网关）。
 
 ---
 

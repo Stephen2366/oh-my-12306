@@ -8,10 +8,10 @@
 
 ## 背景
 
-- 用户已学习技术栈：Java / Spring Boot / MySQL / Redis / Python / FastAPI / LangChain / LangGraph；讲解和注释时可适当用这些技术类比。
-- 用户以前的学习素材：`/Users/stephen/Practice/courses/` ；仅当用户要求结合课程内容类比讲解时读取
+- 项目定位：从 0 开发一个类 12306 的火车票系统，服务于简历与面试；用户使用 AI Agent 工具辅助完成工作，Agent 的工作和产出都算用户的。
+- 用户已学习技术栈：Java / Spring Boot / MySQL / Redis，讲解和注释时可适当用这些技术类比；用户以前的学习素材：`/Users/stephen/Practice/courses/` ，仅当用户要求结合课程内容类比讲解时读取。
 - 项目环境：Java 21 (Temurin 21.0.13.1) + Maven 3.10.0；工具链与中间件容器细节见 `docs/state/runbook.md`
-- 参考项目库：`/Users/stephen/Practice/reference/`（`12306` 是主参考；各项目说明见 `/Users/stephen/Practice/reference/README.md`）
+- 参考项目库：`/Users/stephen/Practice/reference/`（主参考是 `n-12306`；其他各项目说明见其 `INDEX.md`）
 
 ## 项目结构
 
