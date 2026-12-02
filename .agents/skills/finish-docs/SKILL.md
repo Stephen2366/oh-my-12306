@@ -16,7 +16,7 @@ description: 按需编写学习复盘：严格依据 change artifacts、同名 n
 - 解析用户指定的 change；未指定时运行 `openspec list --json`，只有一个活跃 change 才自动选择，否则请用户选择。
 - 运行 `openspec status --change <name> --json`，完整读取返回路径中的 proposal、specs、design 和 tasks。
 - 完整读取当前 `docs/notes/<change-name>-notes.md` 至 EOF。
-- notes 缺少范围、关键决策、验证、风险、遗留或 Handoff 时，停止并列出缺失素材；不得自动执行或要求先执行其它 skill。
+- 检查 notes 是否具备范围、关键决策、验证结果及适用的风险和遗留信息，不要求固定标题；存在交接需求时，按项目读取规则读取相应 Handoff。仅在缺少影响复盘结论的关键事实时停止并列出缺项，非适用项不作为缺失；不得自动执行或要求先执行其它 skill。
 - 本阶段不运行 change 验证；除 `docs/dev-log.md` 和 `docs/notes/<change-name>-notes.md` 外，不修改代码或其它文档。发现其它位置的问题时，只在会话中提醒用户。
 - dev-log 交付门、完整回读和 `git diff --check` 未完成时，不得声明 `finish-docs` 完成。
 
@@ -32,7 +32,7 @@ description: 按需编写学习复盘：严格依据 change artifacts、同名 n
 
 素材缺失分为两类：
 
-- **完成关键素材缺失**：包括 change 验证快照、关键决策及最终选择、实际改动范围、风险、安全或兼容边界、遗留事项。缺少任一项时必须停止 `finish-docs` 并列出缺项，由用户决定如何补充。
+- **完成关键素材缺失**：包括 change 验证快照、关键决策及最终选择、实际改动范围，以及适用的风险、安全或兼容边界和遗留事项。缺少影响复盘结论的关键事实时必须停止 `finish-docs` 并列出缺项，由用户决定如何补充；按内容判断，不因缺少固定标题或 Handoff 字段而停止。
 - **非关键过程细节缺失**：例如某次中间排查的完整过程。允许如实写“过程细节未记录”，但不得据此推测、补写或美化结论。
 
 `finish-docs` 不得新跑数据库、API、smoke、pytest、Eval 或真实 LLM 等 change 验证来补造素材，也不得补写或修订 AI_CONTEXT / CHANGELOG；本阶段只能运行文档回读、Git 范围核对和 `git diff --check` 等交付检查。若 artifacts、技术档案与 notes 明显冲突，停止并报告冲突。
@@ -51,7 +51,7 @@ description: 按需编写学习复盘：严格依据 change artifacts、同名 n
 
 1. 完整读取 `docs/notes/<change-name>-notes.md`。
 2. 运行 `openspec status --change <name> --json`，读取其返回路径中的全部 artifacts。
-3. 检查 notes 是否包含：change 范围；关键决策及最终选择；真实验证快照；风险、安全与兼容边界；遗留事项；Handoff。
+3. 按内容检查 notes 中的 change 范围、关键决策及最终选择、真实验证快照，以及适用的风险、安全与兼容边界和遗留事项；不要求固定标题。存在交接需求时，按项目读取规则读取相应 Handoff。
 4. 完成关键素材缺失时，列出缺项并停止。
 5. 完整读取 `docs/state/AI_CONTEXT.md`，再按其必读规则加载命中的专项 state。
 6. 完整读取 `docs/state/CHANGELOG_INDEX.md`，再按索引读取本 change 技术档案，只读核对 artifacts、notes 与正式结论一致。
