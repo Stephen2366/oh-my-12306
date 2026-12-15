@@ -5,32 +5,18 @@ description: OpenSpec change 实现完成后的轻量技术收工：复用仍有
 
 # Finish Module
 
-本 skill 只在用户明确要求时执行，是 OpenSpec apply 完成后的可选技术审计；未调用时不阻塞 sync 或 archive。
+本 skill 只在用户明确要求时执行，是 OpenSpec apply 完成后的可选技术审计；未调用时不阻塞 sync 或 archive。本 skill 核对技术交付并补齐收工增量。spec sync、archive 和学习复盘各自按对应流程执行。
 
-## 不变量
+## 1. 确认 change 与改动范围
 
-- OpenSpec `proposal/specs/design/tasks` 是 change 的计划与验收事实源。
-- `docs/notes/<change-name>-notes.md` 是实际过程、失败、验证和 Handoff 的事实源；tasks 勾选不能替代 notes。
-- 找不到的过程细节写“过程细节未记录”，不得根据最终代码编造开发故事。
-- 验证结论只来自本轮实际输出或当前会话中可复核的既有输出。
-- **审计优先、增量验证**：开发期证据仍对应当前代码和运行条件时直接复用；finish-module 不机械重跑 apply 全流程。
-- **成本与风险匹配**：纯注释、文档或格式变化不触发完整测试或 smoke；行为、合同、依赖或真实运行条件变化时才补对应的最小验证。
-- **只记录稳定状态**：`AI_CONTEXT.md` 不写“正在执行某个 skill”等瞬时进度；这类信息只放对话或 notes。
-- 本 skill 不同步主 specs、不归档 change，也不写 `dev-log.md`。
+1. 优先使用用户指定的 change。未指定时用 `openspec list --json` 确认，只有一个活跃 change 时自动选择，否则请用户指定。
+2. 读取 `AGENTS.md` 和 `docs/state/AI_CONTEXT.md`，遵守必读规则。读取本 change 的 `tasks.md` 和 `docs/notes/<change-name>-notes.md`，结合 Git 中已提交、已暂存、未暂存和未跟踪的改动按需确认最终范围，排除无关改动。
+3. 需要核实范围、合同或验证口径时，按需查 proposal、specs、design 或专项 state。路径不明时从 OpenSpec CLI 获取。发现实际实现与已确认的范围、需求或设计有实质偏差时，停止收工，交给 `openspec-update-change` 处理。
 
-## 1. 解析 change 与素材
+## 2. 核对验收证据
 
-1. 解析用户指定的 change；未指定时运行 `openspec list --json`，只有一个活跃 change 才自动选择，否则请用户选择。
-2. 运行 `openspec status --change <name> --json`，使用返回的 `artifactPaths` 读取已有 proposal、specs、design、tasks，不猜路径。
-3. 完整读取 `AGENTS.md`、`docs/state/AI_CONTEXT.md`、命中的专项 state、本 change 全部 artifacts 和 `docs/notes/<change-name>-notes.md`。
-4. 收集 `git status --short`、未暂存/已暂存 diff 文件和必要的起始 commit 信息，排除无关用户改动。
-5. 若 artifacts 与实际范围、需求或设计漂移，停止收工，要求先运行 `openspec-update-change`；不得在收工阶段悄悄改写规划口径。
-
-## 2. 核对 tasks 与开发期验证
-
-- 核对 `tasks.md`：实现与必要验证任务必须完成并有证据；仅勾选但 notes/代码/输出无证据时仍未完成。
-- 按 `AGENTS.md` 的集成验证要求，以及当前 change 的 `design.md` / `tasks.md`，核对 notes 中的开发期验证证据。
-- 缺少已明确要求的必要验证时，在 notes 记录缺项并返回 apply 补齐；收工阶段不额外引入独立的 Probe 门槛，不得将收工时的验证冒充开发期证据。
+- 对照 tasks 和适用的验收要求，确认实现与必要验证都有可复核的证据，包含 `AGENTS.md` 或当前 change 要求的真实依赖验证。复用当前会话或已记录的日志、产物等仍适用于最终代码和运行条件的证据。缺少必要开发验证时，在 notes 记录缺项，回 apply 补齐。
+- 注释审计完成后，只对本轮增量补必要检查。有语法风险时做最小静态检查，行为或契约有变动时验证受影响路径，涉及真实依赖时遵守集成验证要求。若本轮改了 OpenSpec artifacts，再运行 `openspec validate <name> --strict`。交付前对本 change 的最终 diff 执行一次 `git diff --check`，有已暂存改动时一并检查。
 
 ## 3. 注释审计
 
@@ -61,7 +47,7 @@ description: OpenSpec change 实现完成后的轻量技术收工：复用仍有
 - 如果读者只看函数开头注释，仍然看不懂中间某段为什么这样写，就需要补内部注释。
 - 内部注释优先解释“为什么”和“这里在防什么坑”。
 - 长函数优先使用步骤注释，并加上分隔线，例如：`# 步骤 1：XXXXX ==========` 和 `# 步骤 1-3：XXXXX ----------`
-- 重要逻辑用 `# ★ ...` 点明原因；一个文件里的主角函数也需要在docstring添加 ★ 标注。只标真正关键点。
+- 重要逻辑用 `# ★ ...` 点明原因；一个文件里的主角函数也需要在 docstring 添加 ★ 标注。只标真正关键点。
 - 如果是在已有文件的代码上进行了修改，那么之前原有的注释可能会过时，需要更新。
 - 如果某段代码已经通过命名、结构和上下文足够清楚，不要为了凑数量硬加注释。
 
@@ -75,41 +61,8 @@ description: OpenSpec change 实现完成后的轻量技术收工：复用仍有
 
 在 notes 中简要记录本节做了什么。
 
-## 4. 收工验证
+## 4. 落档与回复
 
-1. 读取 runbook、change 验收任务和 notes 中最近一次验证，先判断证据是否仍有效。
-2. 按最终增量选择最小验证：
-   - 纯注释、文档或格式变化：默认只做 `git diff --check`；存在语法风险时补编译或最小静态检查。
-   - 局部实现变化：只跑直接命中的聚焦测试；共享合同或公共路径受影响时才扩展相关回归。
-   - 核心合同、默认行为、依赖或跨模块路径变化：运行 tasks 要求的必要回归；已有完整证据早于这些变化时才重跑。
-3. 不为“收工仪式”重复完整测试、CLI smoke 或 OpenSpec 全量验证。复用证据时，在 notes 简述来源和仍有效的理由。
-4. 可确认的环境偶发失败只重跑失败用例和最小受影响组一次；该组通过且没有实现证据指向真实缺陷时，记录为环境抖动并收口，不再扩大测试或反复推演极端分支。
-5. 已明确要求的开发期验证因代码或真实条件变化失效时，回到 apply 完成最小重验；收工改动引起的增量验证按本节第 2 项执行。
-6. notes 只记录新增验证的命令、退出状态和关键结论；重复 warning、逐测试输出和未变化证据用简短引用代替。超过 2 分钟的验证按 `AGENTS.md` 转后台。
-
-## 5. 固化 notes
-
-在 `docs/notes/<change-name>-notes.md` 追加简洁的技术收工记录。已有事实只引用，不复制；至少说明：
-
-- change 名称、artifact 路径和最终改动文件范围；
-- task 可按连续范围或能力组映射到代码与证据，不要求逐 ID 重述；
-- 只补 notes 尚未记录的关键决策或修正；
-- 注释审计、验证快照及复用证据的依据；
-- Reference Adoption 已完整记录时只给入口；发生变化时才展开来源和许可证；
-- Handoff：已完成可依赖项、未证明与风险、必须延续的边界/重开门、下一 change 入口建议；
-- 实际发生的 State impact；没有变化就明确“不更新”。
-
-## 6. 更新技术档案
-
-1. 读取 `docs/state/CHANGELOG_INDEX.md`，按索引进入当前 Phase 历史。
-2. 只有稳定技术事实变化时才更新事实源：当前能力、默认、路线和活跃坑写 `AI_CONTEXT.md`；新增且已跑通的长期命令写 `runbook*.md`；Eval/Baseline 写 `eval-baselines.md`；数据库或 RAG/检索写对应专项 state。瞬时进度、skill 状态和一次性命令不写 state。
-3. 当前事实变化时替换旧描述；历史过程写 change-history；新结论推翻旧结论时，在旧条目原位加 `⚠️ 注`。
-4. 已有同 change 历史条目时补充最终结论，不另建重复条目；链接 OpenSpec change、notes 和关键产物，不复制整份 artifacts。
-5. 回读所有修改过的 state，核对 notes、代码、测试和 artifacts 没有冲突或夸大。
-6. finish-module 没有修改 OpenSpec artifacts 时，可复用 apply 阶段仍有效的 validation；修改过 artifacts 才运行 `openspec validate <name> --strict`。最终始终运行一次 `git diff --check`。
-
-## 7. 完成输出
-
-只有 artifacts/实现一致、tasks 与必要的开发期验证有证据、必要注释与增量验证完成、notes/Handoff 和实际受影响的 state/历史已核对、必要 OpenSpec validation 与 `git diff --check` 通过，才宣布本次技术收工完成。
-
-回复说明 change、验证摘要、State impact 和未证明边界。
+- notes 只补本轮新增且值得保留的事实，例如关键修正、注释审计、补跑验证的结果或待解决的风险。已有证据用简短引用，实际过程以现存记录为准。
+- 按 `AGENTS.md` 判断是否需要更新稳定技术状态或技术历史，只改受影响的事实源。需要写技术历史时，先读 `CHANGELOG_INDEX.md`，再进入对应 Phase，有同 change 条目就更新它。
+- 回复说明本轮实际改动、验证结论和仍待处理的问题。验收证据或必要检查有缺口时，说明缺口和续接步骤。

@@ -4,19 +4,20 @@
 
 ## 当前状态
 
-| 项目                 | 当前值 |
-| -------------------- | ------ |
-| 阶段路线             |        |
-| 技术参考             |        |
-| 当前或下一里程碑     |        |
-| 活动 OpenSpec change |        |
-| 当前 notes           |        |
-| 当前已实现能力简述   |        |
-| 本表更新时间         |        |
+| 项目                 | 当前值              |
+| -------------------- | ------------------- |
+| 阶段路线             | phase1-roadmap.md   |
+| 技术参考             | phase1-reference.md |
+| 当前或下一里程碑     | P1-1 工程骨架与接口约定（未开工） |
+| 活动 OpenSpec change |                     |
+| 当前 notes           |                     |
+| 当前已实现能力简述   |                     |
+| 本表更新时间         | 2026-12-10          |
 
 ## 必读规则
 
 - 每个会话首次运行项目命令前读取 `runbook.md`；会话内已读且环境未变时不重复，排障时按需重查。
+- 运行、导库或对照参考项目 n-12306 时，读取 `n12306-runbook.md`。
 - 写入 changelog、记录小修或追溯设计原因、历史实验时，先读 `docs/state/CHANGELOG_INDEX.md`，再进入索引指定的 Phase 文件。
 
 ## 路线与边界
@@ -44,5 +45,5 @@
 > 只允许活跃问题；已经解决的内容移入 changelog。
 
 1. 拉镜像/下大文件：Docker Hub 走 daocloud 镜像源（Docker Desktop 已配 registry-mirror，标准名直拉）；JDK 等大文件优先清华 TUNA 直连，走代理极慢易断。
-2. 容器自启：中间件全部 `--restart unless-stopped`；应用连不上中间件时先 `docker ps` 确认容器状态。
+2. 容器不自启：参考项目中间件全部 `--restart no`；需要中间件时先 `docker ps`，未启动则提醒用户并询问是否帮忙启动，不擅自启动。
 3. SDKMAN 需开代理（健康检查已关，误报"INTERNET NOT REACHABLE"不再出现）。
