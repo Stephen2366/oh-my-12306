@@ -20,6 +20,14 @@
 
 ## 变更记录（新的在上）
 
+## [Change] 2026-12-18 P1-1 工程骨架与接口约定
+
+[提案](../../../openspec/changes/p1-1-project-foundation/proposal.md) · [设计](../../../openspec/changes/p1-1-project-foundation/design.md) · [规格](../../../openspec/changes/p1-1-project-foundation/specs/) · [任务](../../../openspec/changes/p1-1-project-foundation/tasks.md) · [实施记录](../../notes/p1-1-project-foundation-notes.md)
+
+- **工程边界**。以 com.ohmy12306 为根包，app 聚合 user、ticket 和 common。ArchUnit 检查类型依赖，固定表名检查补充 Mapper SQL 的跨域访问。规则面向项目约定，无法解析任意 SQL。
+- **接口与启动**。沿用参考 Result 的三字段核心，按 HTTP 类别和领域码响应。全局处理器只记录安全诊断。Wrapper 固定 Maven 3.10.0，应用启动加载 Flyway 版本，独立容器见 [runbook](../runbook.md)。
+- **证据与交接**。启动构建快速测试 7/7，匿名健康请求 200，独立库 BootstrapIT 1/1，含重复启动、迁移错误及 Redis PONG。P1-2 接入账号表，P1-5 正式模板导入按能力账本验收。
+
 ## [小修] 2026-12-14 参考项目运行信息独立成文档 + 中间件容器取消自动启动
 
 新建 `docs/state/n12306-runbook.md`，集中参考项目的容器、编译、导库、启动、排障、10 条关键认知（修正注记已并入正文）与未验证项；runbook 只保留公共环境与指针，Docker 镜像获取、Windows 迁移约束并入 runbook；phase0.md 对应章节改为迁出指针。启动脚本与 broker.conf 从被忽略的 `.agents/temp_work/run-ref-12306/` 移入 `scripts/n12306/`，脚本默认用 JDK 17 运行参考项目。现有 broker 容器仍挂载旧路径，旧文件保留到容器重建。

@@ -14,5 +14,5 @@
 | 阶段    | 范围                                        | 文件                                  |
 | ------- | ------------------------------------------- | ------------------------------------- |
 | Phase 0 | 环境搭建 + 跑通参考项目全链路（10/10 冒烟） | [phase0.md](change-history/phase0.md) |
-| Phase 1 | 待路线规划                | [phase1.md](change-history/phase1.md) |
+| Phase 1 | 工程骨架、用户与基础数据                | [phase1.md](change-history/phase1.md) |
 
