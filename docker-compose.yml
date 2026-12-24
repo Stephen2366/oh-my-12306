@@ -1,0 +1,36 @@
+# 宿主机只暴露回环端口。数据卷与容器名由 Compose 项目隔离。
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: oh_my_12306
+      MYSQL_USER: railway
+      MYSQL_PASSWORD: ${DB_PASSWORD:?请设置 DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?请设置 MYSQL_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:13306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      # 首次初始化期间临时实例只开放 socket，使用 TCP 确认正式实例已接受业务账号。
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h127.0.0.1 -u railway oh_my_12306 -e "SELECT 1"']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?请设置 REDIS_PASSWORD}
+    command: ["sh", "-c", 'exec redis-server --requirepass "$$REDISCLI_AUTH"']
+    ports:
+      - "127.0.0.1:16379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -qx PONG"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  mysql-data:
+  redis-data:

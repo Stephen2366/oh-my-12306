@@ -1,0 +1,21 @@
+# 启动脚本固定工作目录为仓库根。Maven 测试在 app 目录运行，集成组显式传入根配置。
+spring:
+  config:
+    import: optional:file:./.env[.properties]
+  datasource:
+    url: jdbc:mysql://127.0.0.1:13306/oh_my_12306?connectionTimeZone=Asia/Shanghai&allowPublicKeyRetrieval=true&sslMode=DISABLED
+    username: railway
+    password: ${DB_PASSWORD}
+  flyway:
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 16379
+      password: ${REDIS_PASSWORD}
+
+# ★ 业务主键由数据库生成，避免框架默认分配雪花 ID。
+mybatis-plus:
+  global-config:
+    db-config:
+      id-type: auto
