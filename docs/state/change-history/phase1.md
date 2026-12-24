@@ -22,7 +22,7 @@
 
 ## [Change] 2026-12-18 P1-1 工程骨架与接口约定
 
-[提案](../../../openspec/changes/p1-1-project-foundation/proposal.md) · [设计](../../../openspec/changes/p1-1-project-foundation/design.md) · [规格](../../../openspec/changes/p1-1-project-foundation/specs/) · [任务](../../../openspec/changes/p1-1-project-foundation/tasks.md) · [实施记录](../../notes/p1-1-project-foundation-notes.md)
+[提案](../../../openspec/changes/archive/2026-12-24-p1-1-project-foundation/proposal.md) · [设计](../../../openspec/changes/archive/2026-12-24-p1-1-project-foundation/design.md) · [规格](../../../openspec/changes/archive/2026-12-24-p1-1-project-foundation/specs/) · [任务](../../../openspec/changes/archive/2026-12-24-p1-1-project-foundation/tasks.md) · [实施记录](../../notes/p1-1-project-foundation-notes.md)
 
 - **工程边界**。以 com.ohmy12306 为根包，app 聚合 user、ticket 和 common。ArchUnit 检查类型依赖，固定表名检查补充 Mapper SQL 的跨域访问。规则面向项目约定，无法解析任意 SQL。
 - **接口与启动**。沿用参考 Result 的三字段核心，按 HTTP 类别和领域码响应。全局处理器只记录安全诊断。Wrapper 固定 Maven 3.10.0，应用启动加载 Flyway 版本，独立容器见 [runbook](../runbook.md)。

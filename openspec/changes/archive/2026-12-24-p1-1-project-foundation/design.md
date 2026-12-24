@@ -2,9 +2,9 @@
 
 ## Context
 
-- **既定要求**见 [roadmap](../../../docs/phase1-roadmap.md) §2–4、§5 P1-1 与 P1-2/3/5 的交接、§6，三项选择见 [用户确认记录](../../../docs/notes/p1-1-project-foundation-notes.md)。
-- **仓库现状**见根目录 .gitattributes、.gitignore、[runbook](../../../docs/state/runbook.md) 和 [参考环境](../../../docs/state/n12306-runbook.md) §2。已有 LF、cmd 的 CRLF 例外和 .env 忽略规则。参考容器占用 3306、6379，参考库名为 12306。
-- **参考源码**以下路径相对 n-12306，类名对应 [参考导航](../../../docs/phase1-reference.md) R01–R04、R07。以下“采用”均为本项目设计。
+- **既定要求**见 [roadmap](../../../../docs/phase1-roadmap.md) §2–4、§5 P1-1 与 P1-2/3/5 的交接、§6，三项选择见 [用户确认记录](../../../../docs/notes/p1-1-project-foundation-notes.md)。
+- **仓库现状**见根目录 .gitattributes、.gitignore、[runbook](../../../../docs/state/runbook.md) 和 [参考环境](../../../../docs/state/n12306-runbook.md) §2。已有 LF、cmd 的 CRLF 例外和 .env 忽略规则。参考容器占用 3306、6379，参考库名为 12306。
+- **参考源码**以下路径相对 n-12306，类名对应 [参考导航](../../../../docs/phase1-reference.md) R01–R04、R07。以下“采用”均为本项目设计。
 
 ## Goals / Non-Goals
 

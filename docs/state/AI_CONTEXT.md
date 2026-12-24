@@ -9,10 +9,10 @@
 | 阶段路线             | phase1-roadmap.md   |
 | 技术参考             | phase1-reference.md |
 | 当前或下一里程碑     | P1-2 账号注册与登录 |
-| 活动 OpenSpec change | [p1-1-project-foundation](../../openspec/changes/p1-1-project-foundation/) |
-| 当前 notes           | [P1-1](../notes/p1-1-project-foundation-notes.md) |
+| 活动 OpenSpec change | 无 |
+| 当前 notes           | 无 |
 | 当前已实现能力简述   | 四模块单体、边界检查、统一 HTTP 契约、独立 Compose、Flyway 迁移与公开健康检查 |
-| 本表更新时间         | 2026-12-18          |
+| 本表更新时间         | 2026-12-24          |
 
 ## 必读规则
 

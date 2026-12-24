@@ -23,4 +23,4 @@ P1-2 账号和 P1-5 基础数据都需要可重复的数据库初始化、明确
 
 ## Impact
 
-涉及根构建、app、common、user、ticket、Compose、启动脚本与本项目 runbook。唯一新增的正式 HTTP 入口是健康检查。范围依据为 [Phase 1 路线图](../../../docs/phase1-roadmap.md) §3–§6 和 [决策记录](../../../docs/notes/p1-1-project-foundation-notes.md)。
+涉及根构建、app、common、user、ticket、Compose、启动脚本与本项目 runbook。唯一新增的正式 HTTP 入口是健康检查。范围依据为 [Phase 1 路线图](../../../../docs/phase1-roadmap.md) §3–§6 和 [决策记录](../../../../docs/notes/p1-1-project-foundation-notes.md)。
